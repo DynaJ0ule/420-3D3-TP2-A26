@@ -1,5 +1,6 @@
 import json
-from models import ProduitNumerique, Bundle
+from models.produitNumerique import ProduitNumerique
+from models.bundle import Bundle
 
 
 class Catalogue:
