@@ -20,4 +20,4 @@ instance/
 Thumbs.db
 
 # mermaid
-.mmd
+*.mmd
