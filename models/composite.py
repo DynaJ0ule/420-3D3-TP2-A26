@@ -1,4 +1,4 @@
-from composant import Composant
+from models.composant import Composant
 from abc import ABC
 
 class Composite(Composant, ABC):

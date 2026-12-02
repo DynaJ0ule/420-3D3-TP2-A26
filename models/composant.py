@@ -12,3 +12,7 @@ class Composant(ABC):
     @abstractmethod
     def nb_items(self) -> int:
         pass
+
+    @abstractmethod
+    def est_bundle(self) -> bool:
+        pass
