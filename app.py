@@ -1,16 +1,23 @@
 from flask import Flask, render_template, request
 from catalogue import Catalogue
+from logique.triNom import TriNom
+from logique.triPrix import TriPrix
+from logique.triPopularite import TriPopularite
 
 app = Flask(__name__)
 catalogue = Catalogue("data/catalogue.json")
-
 
 @app.route("/")
 def index():
     tri = request.args.get("tri", "nom")
     affichage = request.args.get("affichage", "compact")
-
     # ===== AJOUTER DU CODE ICI POUR INSTANCIER VOS STRATÉGIES APRÈS LE REFACTORING =====
+    STRATEGIES_TRI = {
+        "nom": TriNom(),
+        "prix": TriPrix(),
+        "popularite": TriPopularite()
+    }
+    tri = STRATEGIES_TRI.get(tri, TriNom())
 
     produits = catalogue.afficher_produits(tri, affichage) # Ligne à ajuster après le refactoring
 
