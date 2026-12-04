@@ -1,11 +1,17 @@
 ```mermaid
 classDiagram
-    class Composant {
+    class _Composant_ {
+        + id: int
+        + nom: str
+        + description: str
+        + prix: float
+        + nb_ventes: int
+        + image_url: str
         + prix_total()* -> float
         + nb_items()* -> int
         + est_bundle()* -> bool
     }
-    class Feuille {}
+    class _Feuille_ {}
     class Composite {
         - _enfants: list[Composant]
         + ajouter()
@@ -13,25 +19,16 @@ classDiagram
     }
 
     class ProduitNumerique{
-        + id: int
-        + nom: str
-        + description: str
-        + prix: float
-        + nb_ventes: int
-        + image_url: str
+        + prix_total() -> float
+        + nb_items() -> int
+        + est_bundle() -> bool
     }
 
     class  Bundle {
-        + id: int
-        + nom: str
-        + description: str
-        + prix: float
-        + nb_ventes: int
-        + image_url: str
         + rabais: float
     }
 
-    class StrategieTri {
+    class _StrategieTri_ {
         + trier(liste: list)* -> list
     }
 
@@ -39,7 +36,7 @@ classDiagram
     class TriNom {}
     class TriPopularite {}
 
-    class StrategieAffichage {
+    class _StrategieAffichage_ {
         + afficher(produit)* -> dict
     }
 
@@ -51,20 +48,20 @@ classDiagram
         - _strategieAffichage
     }
 
-    Feuille --|> Composant
-    Composite --|> Composant
+    Feuille --|> _Composant_
+    Composite --|> _Composant_
     ProduitNumerique --|> Feuille
 
     Bundle --|> Composite
     Bundle o-- ProduitNumerique
 
-    Catalogue o-- StrategieTri
-    Catalogue o-- StrategieAffichage
-    Catalogue o-- Composant
+    Catalogue o-- _StrategieTri_
+    Catalogue o-- _StrategieAffichage_
+    Catalogue o-- _Composant_
 
-    StrategieTri <|-- TriPrix
-    StrategieTri <|-- TriNom
-    StrategieTri <|-- TriPopularite
-    StrategieAffichage <|-- AffichageCompact
-    StrategieAffichage <|-- AffichageDetaille
+    _StrategieTri_ <|-- TriPrix
+    _StrategieTri_ <|-- TriNom
+    _StrategieTri_ <|-- TriPopularite
+    _StrategieAffichage_ <|-- AffichageCompact
+    _StrategieAffichage_ <|-- AffichageDetaille
 ```

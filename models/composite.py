@@ -4,8 +4,7 @@ from abc import ABC
 class Composite(Composant, ABC):
     """Nœud intermédiaire — délègue à ses enfants."""
 
-    def __init__(self, id: int):
-        super().__init__(id)
+    def __init__(self):
         self._enfants: list[Composant] = []
 
     def ajouter(self, enfant: Composant) -> None:
