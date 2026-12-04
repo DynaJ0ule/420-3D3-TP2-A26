@@ -3,6 +3,8 @@ from catalogue import Catalogue
 from logique.triNom import TriNom
 from logique.triPrix import TriPrix
 from logique.triPopularite import TriPopularite
+from logique.affichageCompact import AffichageCompact
+from logique.affichageDetaille import AffichageDetaille
 
 app = Flask(__name__)
 catalogue = Catalogue("data/catalogue.json")
@@ -17,9 +19,13 @@ def index():
         "prix": TriPrix(),
         "popularite": TriPopularite()
     }
-    tri = STRATEGIES_TRI.get(tri, TriNom())
-
-    produits = catalogue.afficher_produits(tri, affichage) # Ligne à ajuster après le refactoring
+    STRATEGIES_AFFICHAGE = {
+        "compact": AffichageCompact(),
+        "detaille": AffichageDetaille()
+    }
+    strategieTri = STRATEGIES_TRI.get(tri, TriNom())
+    strategieAffichage = STRATEGIES_AFFICHAGE.get(affichage, AffichageCompact())
+    produits = catalogue.afficher_produits(strategieTri, strategieAffichage) # Ligne à ajuster après le refactoring
 
     return render_template(
         "catalogue.html",
